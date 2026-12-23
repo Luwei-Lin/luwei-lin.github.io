@@ -66,14 +66,15 @@
 <div class="header">
   <div class="name">Luwei (Luis) Lin</div>
   <div class="contact">
-    <a href="tel:4317779095">431-777-9095</a> &nbsp;·&nbsp; luweil2&#64;illinois&#46;edu &nbsp;·&nbsp; linluwei1996&#64;gmail&#46;com &nbsp;·&nbsp;
+    <a href="tel:4317779095">431-777-9095</a> &nbsp;·&nbsp; linluwei1996&#64;gmail&#46;com &nbsp;·&nbsp;
     <a href="https://www.linkedin.com/in/luwei-lin-108639206/">LinkedIn</a> &nbsp;·&nbsp;
-    <a href="https://luwei-lin.github.io">luwei-lin.github.io</a>
+    <a href="https://luwei-lin.github.io">luwei-lin.github.io</a> &nbsp;·&nbsp;
+    <a href="https://amphiwise.com">amphiwise.com</a>
   </div>
 </div>
 
 <div class="summary">
-  Full-stack software engineer with 2+ years shipping production features across SaaS platforms. Built ML pipelines (SVC, NER, TF-IDF) in Python and full-stack systems in Java, React/TypeScript, backed by PostgreSQL and MongoDB. Experienced with cloud infrastructure on AWS using Docker and CI/CD. Holds CCIE #65030 with deep TCP/IP and distributed systems fundamentals.
+  Backend-focused software engineer with 2+ years building production payroll and reporting systems in Java, Spring Boot and PostgreSQL. Strong on data correctness, ETL and report pipelines, and verifying new systems against legacy ones, with full-stack delivery in React/TypeScript and cloud deployment on AWS (EKS, Docker, CI/CD). Holds CCIE #65030 with deep TCP/IP and distributed systems fundamentals.
 </div>
 
 <div class="section">
@@ -83,7 +84,6 @@
     <span class="cert-badge">CCNP-RS</span>
     <span class="cert-badge">CCNA-RS</span>
     <span class="cert-badge">Google Data Analytics</span>
-    <span class="cert-badge">Dean's Honor Roll</span>
   </div>
 </div>
 
@@ -106,15 +106,18 @@
 
   <div class="entry">
     <div class="entry-header">
-      <div><span class="entry-title">Full-Stack Software Engineer</span><span style="color:#bbb"> — </span><span class="entry-company">Avanti Software</span></div>
+      <div><span class="entry-title">Software Engineer II</span><span style="color:#bbb"> — </span><span class="entry-company">Avanti Software</span></div>
       <div class="entry-date">May 2024 – Present</div>
     </div>
-    <div class="entry-loc">Remote, Edmonton AB &nbsp;·&nbsp; Java, React, TypeScript, ASP.NET, PostgreSQL, Redis, Docker, AWS, C#</div>
+    <div class="entry-loc">Remote, Edmonton AB &nbsp;·&nbsp; Java, Spring Boot, React, TypeScript, PostgreSQL, AWS, Docker, C#</div>
     <ul class="bullets">
-      <li>Architected and deployed a scalable full-stack payroll system (Java, React, TypeScript) for 300+ enterprise clients, supporting critical financial workflows with strong uptime and reliability.</li>
-      <li>Engineered a distributed, event-driven batch processing pipeline to manage highly concurrent state mutations, using fault tolerance and idempotency to ensure reliable execution.</li>
-      <li>Optimized complex relational schemas and query plans in PostgreSQL, then integrated distributed caching with Redis to resolve high-concurrency bottlenecks.</li>
-      <li>Spearheaded cloud infrastructure automation and containerization with AWS and Docker, designing robust CI/CD pipelines for faster, safer production rollouts.</li>
+      <li>Led the move of payroll reporting onto the new Java payroll engine: scoped the epic into 13 stories with the PM, and delivered 5 reports (register, comparison, journal, bank file summary, taxes and deductions) across ETL, report service, payroll API and UI in 5 environments.</li>
+      <li>Verified new reports against the legacy engine instead of trusting green tests: built a cell-by-cell comparison (up to 10,467 rows per report) that caught 2 real calculation defects before release, and took 2 definitional differences to the PM and payroll experts for a product decision rather than choosing myself.</li>
+      <li>Diagnosed a report that exceeded its 300 s limit on a 288-employee run: profiled it to one correlated subquery (93% of the time), rewrote it as set-based reads, and confirmed the numbers still matched (195 s to 1.3 s for the slowest section, measured locally).</li>
+      <li>Fixed "report not found right after a pay run posts": traced it to a 5-minute sync delay, designed an after-commit trigger with short timeouts and best-effort failure handling, and added a clear "still syncing" message; found a stale-status edge case in a smoke test and changed the design before release.</li>
+      <li>Traced a chain of environment failures (payroll data source not wired, config missing, schema drift, DB grants) that broke every report in 5 environments; reopened my own "Done" ticket with evidence, fixed it, and worked with DevOps to clear 13 pipeline halts.</li>
+      <li>Reviewed AI-generated code with a plan, per-task review and a whole-branch review that caught a bug that would have deleted employee earnings; closed a tenant-isolation gap by taking the acting user from the auth token, not the request body.</li>
+      <li>Brought the payroll nightly E2E suite from 44 failures to 0 by finding one root cause (a sync job overwriting seed data), and wrote runbooks and design docs so teammates can debug reports and ETL without me.</li>
     </ul>
   </div>
 
@@ -148,16 +151,16 @@
   <div class="entry">
     <div class="edu-header">
       <div class="edu-title">University of Illinois Urbana-Champaign — Master of Computer Science</div>
-      <div class="entry-date">Sept 2026 – Dec 2027 (Expected)</div>
+      <div class="entry-date">Sept 2026 – 2029 (Expected)</div>
     </div>
     <div class="edu-sub">Urbana-Champaign, IL, USA</div>
   </div>
   <div class="entry">
     <div class="edu-header">
-      <div class="edu-title">University of Alberta — B.Sc. Computing Science &amp; Statistics</div>
-      <div class="entry-date">Sept 2021 – Apr 2026</div>
+      <div class="edu-title">University of Alberta — B.Sc. Computing Science, Statistics Minor, with Distinction</div>
+      <div class="entry-date">Sept 2021 – Nov 2026</div>
     </div>
-    <div class="edu-sub">Edmonton, AB, Canada</div>
+    <div class="edu-sub">Edmonton, AB, Canada &nbsp;·&nbsp; Science Internship Program (co-op)</div>
   </div>
 </div>
 
@@ -166,20 +169,24 @@
   <div class="proj-grid">
     <div class="entry">
       <div class="entry-header">
-        <a href="https://github.com/Luwei-Lin/online_video_call_and_chatroom" style="font-weight:600;color:var(--black);text-decoration:none;" onmouseover="this.style.color='var(--accent-dim)'" onmouseout="this.style.color='var(--black)'">Real-Time Video Call &amp; Chat App</a>
-        <span class="entry-date">2021</span>
+        <div>
+          <a href="https://github.com/Luwei-Lin/split-bills" style="font-weight:600;color:var(--accent-dim);text-decoration:none;">Split Bills</a>
+          <a href="https://split-bills-luis.web.app/" style="font-size:7pt;color:var(--gray-400);text-decoration:none;margin-left:4px;">(Live)</a>
+        </div>
+        <span class="entry-date">2026</span>
       </div>
       <ul class="bullets">
-        <li>Built a full-stack real-time communication app using WebRTC, ICE/TURN/STUN protocols, and Node.js.</li>
+        <li>Built and deployed a full stack app for splitting group expenses (React, TypeScript, Firebase Auth/Firestore), with automatic balance calculation and settlement optimization.</li>
+        <li>Covered core logic with Vitest unit tests and Firestore security rules tests; shipped a GitHub Actions pipeline for automated deploys to Firebase Hosting.</li>
       </ul>
     </div>
     <div class="entry">
       <div class="entry-header">
-        <a href="https://github.com/Luwei-Lin/Manitoba_wildfire_project" style="font-weight:600;color:var(--black);text-decoration:none;" onmouseover="this.style.color='var(--accent-dim)'" onmouseout="this.style.color='var(--black)'">Wildfire Prediction — Borealis AI</a>
-        <span class="entry-date">Oct–Nov 2021</span>
+        <a href="https://amphiwise.com" style="font-weight:600;color:var(--accent-dim);text-decoration:none;">Amphiwise</a>
+        <span class="entry-date">2026 – In Progress</span>
       </div>
       <ul class="bullets">
-        <li>Processed 2M weather records, implemented LSTM and regression models, and built a web crawler that generated a 1M-record training dataset.</li>
+        <li>Designing a scheduling/booking system (Spring Boot, PostgreSQL, React/TypeScript) applying distributed systems principles — optimistic concurrency, advisory locks, and the outbox pattern — to prevent double booking and guarantee reliable notification delivery.</li>
       </ul>
     </div>
   </div>
