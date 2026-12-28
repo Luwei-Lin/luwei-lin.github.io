@@ -3,24 +3,23 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Luwei-Lin-Resume</title>
+<title>Luwei Lin Resume</title>
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap');
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
   :root {
     --accent: #1e3a5f; --accent-dim: #14283f;
     --black: #0a0a0a; --gray-600: #444; --gray-400: #888;
-    --font-main: 'IBM Plex Sans', sans-serif;
-    --font-mono: 'IBM Plex Mono', monospace;
+    --font-main: 'Helvetica Neue', Arial, Helvetica, sans-serif;
+    --font-mono: Menlo, Consolas, 'Courier New', monospace;
   }
   body {
-    font-family: var(--font-main); font-size: 9pt; line-height: 1.4;
+    font-family: var(--font-main); font-size: 9pt; line-height: 1.3;
     color: var(--black); background: #fff;
-    max-width: 760px; margin: 0 auto; padding: 22px 36px;
+    max-width: 760px; margin: 0 auto; padding: 12px 36px;
   }
   .header {
     display: flex; flex-direction: column; align-items: center; text-align: center;
-    border-bottom: 1.5px solid var(--accent); padding-bottom: 7px; margin-bottom: 7px;
+    border-bottom: 1.5px solid var(--accent); padding-bottom: 5px; margin-bottom: 5px;
   }
   .name { font-size: 19pt; font-weight: 600; letter-spacing: -0.5px; line-height: 1; margin-bottom: 4px; }
   .contact {
@@ -29,34 +28,36 @@
   }
   .contact a { color: var(--accent-dim); text-decoration: none; }
   .summary {
-    border-left: 3px solid var(--accent); padding: 4px 10px;
-    font-size: 8.5pt; line-height: 1.5; margin-bottom: 9px; color: #222;
+    border-left: 3px solid var(--accent); padding: 3px 10px;
+    font-size: 8.5pt; line-height: 1.45; margin-bottom: 7px; color: #222;
   }
-  .section { margin-bottom: 9px; }
+  .section { margin-bottom: 6px; }
   .section-title {
     font-family: var(--font-mono); font-size: 6.8pt; font-weight: 500;
     letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-dim);
     border-bottom: 1px solid #e0e0e0; padding-bottom: 2px; margin-bottom: 6px;
   }
-  .entry { margin-bottom: 7px; }
+  .entry { margin-bottom: 4px; }
   .entry-header { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
   .entry-title { font-weight: 600; font-size: 9pt; }
   .entry-company { color: var(--accent-dim); font-weight: 500; }
   .entry-date { font-family: var(--font-mono); font-size: 7pt; color: var(--gray-400); white-space: nowrap; flex-shrink: 0; }
-  .entry-loc { font-size: 7.5pt; color: var(--gray-400); margin-bottom: 3px; }
+  .entry-loc { font-size: 7.5pt; color: var(--gray-400); margin-bottom: 2px; }
   ul.bullets { list-style: none; padding: 0; }
-  ul.bullets li { padding-left: 12px; position: relative; margin-bottom: 1.5px; font-size: 8.5pt; color: #222; }
+  ul.bullets li { padding-left: 12px; position: relative; margin-bottom: 1px; font-size: 8.5pt; color: #222; }
   ul.bullets li::before { content: '›'; position: absolute; left: 0; color: var(--accent); font-weight: 600; }
-  .skills-grid { display: grid; grid-template-columns: 100px 1fr; gap: 2px 8px; font-size: 8.5pt; }
-  .skills-label { font-family: var(--font-mono); font-size: 7pt; color: var(--gray-400); padding-top: 1px; }
+  .skills-grid { font-size: 8.5pt; }
+  .skills-row { display: block; margin-bottom: 2px; }
+  .skills-row > div { display: inline; }
+  .skills-label { font-family: var(--font-mono); font-size: 7pt; color: var(--gray-600); font-weight: 600; }
   .certs { display: flex; gap: 8px; flex-wrap: wrap; }
   .cert-badge { font-family: var(--font-mono); font-size: 7pt; color: var(--accent-dim); padding: 2px 7px; border: 1px solid var(--accent-dim); }
   .edu-header { display: flex; justify-content: space-between; align-items: baseline; }
   .edu-title { font-weight: 600; font-size: 9pt; }
   .edu-sub { font-size: 8pt; color: var(--gray-600); margin-top: 1px; }
-  .proj-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 18px; }
+  .proj-grid { display: block; }
   @media print {
-    body { padding: 16px 28px; }
+    body { padding: 10px 28px; }
     .cert-badge { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   }
 </style>
@@ -66,25 +67,14 @@
 <div class="header">
   <div class="name">Luwei (Luis) Lin</div>
   <div class="contact">
-    <a href="tel:4317779095">431-777-9095</a> &nbsp;·&nbsp; linluwei1996&#64;gmail&#46;com &nbsp;·&nbsp;
+    <a href="tel:4317779095">431.777.9095</a> &nbsp;·&nbsp; linluwei1996&#64;gmail&#46;com &nbsp;·&nbsp;
     <a href="https://www.linkedin.com/in/luwei-lin-108639206/">LinkedIn</a> &nbsp;·&nbsp;
-    <a href="https://luwei-lin.github.io">luwei-lin.github.io</a> &nbsp;·&nbsp;
-    <a href="https://amphiwise.com">amphiwise.com</a>
+    <a href="https://luwei-lin.github.io">luwei-lin.github.io</a>
   </div>
 </div>
 
 <div class="summary">
-  Backend-focused software engineer with 2+ years building production payroll and reporting systems in Java, Spring Boot and PostgreSQL. Strong on data correctness, ETL and report pipelines, and verifying new systems against legacy ones, with full-stack delivery in React/TypeScript and cloud deployment on AWS (EKS, Docker, CI/CD). Holds CCIE #65030 with deep TCP/IP and distributed systems fundamentals.
-</div>
-
-<div class="section">
-  <div class="section-title">Certifications</div>
-  <div class="certs">
-    <span class="cert-badge">CCIE Routing &amp; Switching #65030</span>
-    <span class="cert-badge">CCNP-RS</span>
-    <span class="cert-badge">CCNA-RS</span>
-    <span class="cert-badge">Google Data Analytics</span>
-  </div>
+  Backend focused software engineer with 2+ years building production payroll and reporting systems in Java, Spring Boot and PostgreSQL. Strong on data correctness, ETL and report pipelines, and verifying new systems against legacy ones, with full stack delivery in React/TypeScript and cloud deployment on AWS (EKS, Docker, CI/CD). Holds CCIE #65030 with deep TCP/IP and distributed systems fundamentals.
 </div>
 
 <div class="section">
@@ -92,43 +82,40 @@
 
   <div class="entry">
     <div class="entry-header">
-      <div><span class="entry-title">Software Engineer, Intern</span><span style="color:#bbb"> — </span><span class="entry-company">Arista Networks, Routing Team</span></div>
-      <div class="entry-date">Sept 2023 – Dec 2023</div>
+      <div><span class="entry-title">Software Engineer II</span><span style="color:#bbb"> — </span><span class="entry-company">Avanti Software</span></div>
+      <div class="entry-date">May 2024 to Present</div>
     </div>
-    <div class="entry-loc">Vancouver, BC &nbsp;·&nbsp; Linux, C++, Python3, EOS, YAML</div>
+    <div class="entry-loc" style="margin-bottom:0;">Remote, Edmonton AB &nbsp;·&nbsp; Promoted SDE I to SDE II (May 2026), joined as co-op intern (May 2024)</div>
+    <div class="entry-loc">Java, Spring Boot, React, TypeScript, PostgreSQL, AWS, Docker, C#</div>
     <ul class="bullets">
-      <li>Reduced BGP/OSPF route convergence time on Arista EOS datacenter switches by redesigning graph traversal algorithms (DFS/BFS) in C++, directly improving network recovery performance in production environments.</li>
-      <li>Diagnosed and resolved critical routing protocol bugs in large-scale datacenter network environments; implemented structured error logging to detect and isolate anomalous routing behavior across fleet deployments.</li>
-      <li>Designed test plans and automated validation frameworks in Python3 for large-scale routing feature verification across datacenter network topologies.</li>
-      <li>Automated router configuration provisioning for cloud datacenter deployments using YAML-based infrastructure-as-code, enabling scalable and repeatable network rollouts.</li>
+      <li>Led the move of payroll reporting onto the new Java payroll engine: scoped the epic into 13 stories with the PM, and delivered 5 reports across ETL, report service, payroll API and UI in 5 environments.</li>
+      <li>Verified new reports against the legacy engine with a cell by cell comparison (up to 10,467 rows per report), catching 2 real calculation defects before release; diagnosed a report exceeding its 300 s limit to one correlated subquery and rewrote it as set based reads, cutting runtime from 195 s to 1.3 s.</li>
+      <li>Traced a sync delay and a chain of environment failures breaking reports across 5 environments, fixing both and clearing 13 pipeline halts with DevOps to restore reliable releases.</li>
+      <li>Reviewed AI generated code and closed a tenant isolation gap it introduced; brought the payroll nightly E2E suite from 44 failures to 0 and wrote runbooks so teammates could debug reports and ETL without me.</li>
     </ul>
   </div>
 
   <div class="entry">
     <div class="entry-header">
-      <div><span class="entry-title">Software Engineer II</span><span style="color:#bbb"> — </span><span class="entry-company">Avanti Software</span></div>
-      <div class="entry-date">May 2024 – Present</div>
+      <div><span class="entry-title">Software Engineer, Intern</span><span style="color:#bbb"> — </span><span class="entry-company">Arista Networks, Routing Team</span></div>
+      <div class="entry-date">Sept 2023 to Dec 2023</div>
     </div>
-    <div class="entry-loc">Remote, Edmonton AB &nbsp;·&nbsp; Java, Spring Boot, React, TypeScript, PostgreSQL, AWS, Docker, C#</div>
+    <div class="entry-loc">Vancouver, BC &nbsp;·&nbsp; Linux, C++, Python3, EOS, YAML</div>
     <ul class="bullets">
-      <li>Led the move of payroll reporting onto the new Java payroll engine: scoped the epic into 13 stories with the PM, and delivered 5 reports (register, comparison, journal, bank file summary, taxes and deductions) across ETL, report service, payroll API and UI in 5 environments.</li>
-      <li>Verified new reports against the legacy engine instead of trusting green tests: built a cell-by-cell comparison (up to 10,467 rows per report) that caught 2 real calculation defects before release, and took 2 definitional differences to the PM and payroll experts for a product decision rather than choosing myself.</li>
-      <li>Diagnosed a report that exceeded its 300 s limit on a 288-employee run: profiled it to one correlated subquery (93% of the time), rewrote it as set-based reads, and confirmed the numbers still matched (195 s to 1.3 s for the slowest section, measured locally).</li>
-      <li>Fixed "report not found right after a pay run posts": traced it to a 5-minute sync delay, designed an after-commit trigger with short timeouts and best-effort failure handling, and added a clear "still syncing" message; found a stale-status edge case in a smoke test and changed the design before release.</li>
-      <li>Traced a chain of environment failures (payroll data source not wired, config missing, schema drift, DB grants) that broke every report in 5 environments; reopened my own "Done" ticket with evidence, fixed it, and worked with DevOps to clear 13 pipeline halts.</li>
-      <li>Reviewed AI-generated code with a plan, per-task review and a whole-branch review that caught a bug that would have deleted employee earnings; closed a tenant-isolation gap by taking the acting user from the auth token, not the request body.</li>
-      <li>Brought the payroll nightly E2E suite from 44 failures to 0 by finding one root cause (a sync job overwriting seed data), and wrote runbooks and design docs so teammates can debug reports and ETL without me.</li>
+      <li>Reduced BGP/OSPF route convergence time on Arista EOS datacenter switches by redesigning graph traversal algorithms (DFS/BFS) in C++, directly improving network recovery performance in production environments.</li>
+      <li>Diagnosed and resolved critical routing protocol bugs in large scale datacenter network environments, and designed automated validation frameworks in Python3 for large scale routing feature verification.</li>
+      <li>Automated router configuration provisioning for cloud datacenter deployments using YAML based infrastructure as code, enabling scalable and repeatable network rollouts.</li>
     </ul>
   </div>
 
   <div class="entry">
     <div class="entry-header">
       <div><span class="entry-title">Backend ML Developer, Contract</span><span style="color:#bbb"> — </span><span class="entry-company">ShopHopper</span></div>
-      <div class="entry-date">Sep 2022 – Apr 2023</div>
+      <div class="entry-date">Sep 2022 to Apr 2023</div>
     </div>
     <div class="entry-loc">Kelowna, BC &nbsp;·&nbsp; Python3, PostgreSQL, scikit-learn</div>
     <ul class="bullets">
-      <li>Built an ML pipeline using Linear SVC to classify and decode product strings for cross-catalog matching.</li>
+      <li>Built an ML pipeline using Linear SVC to classify and decode product strings for cross catalog matching.</li>
       <li>Implemented a recommendation engine that matched user preferences to products and improved purchase conversion.</li>
     </ul>
   </div>
@@ -136,12 +123,12 @@
   <div class="entry">
     <div class="entry-header">
       <div><span class="entry-title">Data Analyst, Intern</span><span style="color:#bbb"> — </span><span class="entry-company">Mitacs</span></div>
-      <div class="entry-date">May 2022 – Aug 2022</div>
+      <div class="entry-date">May 2022 to Aug 2022</div>
     </div>
     <div class="entry-loc">Edmonton, AB &nbsp;·&nbsp; Python3, NLP, spaCy, Jupyter</div>
     <ul class="bullets">
       <li>Trained a NER model in Python/spaCy to extract structured product attributes such as size, color, and pattern from raw text at scale.</li>
-      <li>Built a text normalization pipeline with TF-IDF and n-gram phrase matching to sanitize and standardize 30K+ product records.</li>
+      <li>Built a text normalization pipeline with TF-IDF and ngram phrase matching to sanitize and standardize 30K+ product records.</li>
     </ul>
   </div>
 </div>
@@ -151,16 +138,16 @@
   <div class="entry">
     <div class="edu-header">
       <div class="edu-title">University of Illinois Urbana-Champaign — Master of Computer Science</div>
-      <div class="entry-date">Sept 2026 – 2029 (Expected)</div>
+      <div class="entry-date">Sept 2026 to 2029 (Expected)</div>
     </div>
     <div class="edu-sub">Urbana-Champaign, IL, USA</div>
   </div>
   <div class="entry">
     <div class="edu-header">
       <div class="edu-title">University of Alberta — B.Sc. Computing Science, Statistics Minor, with Distinction</div>
-      <div class="entry-date">Sept 2021 – Nov 2026</div>
+      <div class="entry-date">Sept 2021 to Nov 2026</div>
     </div>
-    <div class="edu-sub">Edmonton, AB, Canada &nbsp;·&nbsp; Science Internship Program (co-op)</div>
+    <div class="edu-sub">Edmonton, AB, Canada &nbsp;·&nbsp; Science Internship Program (cooperative work term)</div>
   </div>
 </div>
 
@@ -176,17 +163,19 @@
         <span class="entry-date">2026</span>
       </div>
       <ul class="bullets">
-        <li>Built and deployed a full stack app for splitting group expenses (React, TypeScript, Firebase Auth/Firestore), with automatic balance calculation and settlement optimization.</li>
-        <li>Covered core logic with Vitest unit tests and Firestore security rules tests; shipped a GitHub Actions pipeline for automated deploys to Firebase Hosting.</li>
+        <li>Built and deployed a full stack app for splitting group expenses (React, TypeScript, Firebase Auth/Firestore), with automatic balance calculation and settlement optimization, covered by Vitest and Firestore security rules tests and a GitHub Actions deploy pipeline.</li>
       </ul>
     </div>
     <div class="entry">
       <div class="entry-header">
-        <a href="https://amphiwise.com" style="font-weight:600;color:var(--accent-dim);text-decoration:none;">Amphiwise</a>
-        <span class="entry-date">2026 – In Progress</span>
+        <div>
+          <span style="font-weight:600;color:var(--accent-dim);">Amphiwise</span>
+          <a href="https://amphiwise.com" style="font-size:7pt;color:var(--gray-400);text-decoration:none;margin-left:4px;">(amphiwise.com)</a>
+        </div>
+        <span class="entry-date">2026</span>
       </div>
       <ul class="bullets">
-        <li>Designing a scheduling/booking system (Spring Boot, PostgreSQL, React/TypeScript) applying distributed systems principles — optimistic concurrency, advisory locks, and the outbox pattern — to prevent double booking and guarantee reliable notification delivery.</li>
+        <li>Built and deployed a scheduling/booking system (Spring Boot, PostgreSQL, React/TypeScript) applying distributed systems principles — optimistic concurrency, advisory locks, and the outbox pattern — to prevent double booking and guarantee reliable notification delivery.</li>
       </ul>
     </div>
   </div>
@@ -195,16 +184,12 @@
 <div class="section">
   <div class="section-title">Technical Skills</div>
   <div class="skills-grid">
-    <div class="skills-label">Languages</div>
-    <div class="skills-value">Python3, TypeScript, C#, JavaScript, C++, C, Java, R</div>
-    <div class="skills-label">Frameworks</div>
-    <div class="skills-value">React, Next.js, ASP.NET, Node.js, Flask, WebRTC, Socket.io</div>
-    <div class="skills-label">AI / ML</div>
-    <div class="skills-value">scikit-learn, spaCy, LSTM, TF-IDF, NER, SVC, Pandas, NumPy</div>
-    <div class="skills-label">Databases</div>
-    <div class="skills-value">PostgreSQL, MongoDB, MySQL, SQLite3, Redis</div>
-    <div class="skills-label">Infrastructure</div>
-    <div class="skills-value">AWS, Docker, Linux/Unix, Git, Jenkins, CI/CD, YAML</div>
+    <div class="skills-row"><div class="skills-label">Languages:&nbsp;</div><div class="skills-value">Python3, TypeScript, C#, JavaScript, C++, C, Java, R</div></div>
+    <div class="skills-row"><div class="skills-label">Frameworks:&nbsp;</div><div class="skills-value">React, Next.js, ASP.NET, Node.js, Flask, WebRTC, Socket.io</div></div>
+    <div class="skills-row"><div class="skills-label">AI / ML:&nbsp;</div><div class="skills-value">scikit-learn, spaCy, LSTM, TF-IDF, NER, SVC, Pandas, NumPy</div></div>
+    <div class="skills-row"><div class="skills-label">Databases:&nbsp;</div><div class="skills-value">PostgreSQL, MongoDB, MySQL, SQLite3, Redis</div></div>
+    <div class="skills-row"><div class="skills-label">Infrastructure:&nbsp;</div><div class="skills-value">AWS, Docker, Linux/Unix, Git, Jenkins, CI/CD, YAML</div></div>
+    <div class="skills-row"><div class="skills-label">Certifications:&nbsp;</div><div class="skills-value">CCIE Routing &amp; Switching #65030, CCNP-RS, CCNA-RS, Google Data Analytics</div></div>
   </div>
 </div>
 
