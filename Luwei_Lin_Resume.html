@@ -56,8 +56,9 @@
   .edu-title { font-weight: 600; font-size: 9pt; }
   .edu-sub { font-size: 8pt; color: var(--gray-600); margin-top: 1px; }
   .proj-grid { display: block; }
+  @page { size: letter; margin: 0.35in; }
   @media print {
-    body { padding: 10px 28px; }
+    body { padding: 0 28px; }
     .cert-badge { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   }
 </style>
@@ -90,8 +91,8 @@
     <ul class="bullets">
       <li>Led the move of payroll reporting onto the new Java payroll engine: scoped the epic into 13 stories with the PM, and delivered 5 reports across ETL, report service, payroll API and UI in 5 environments.</li>
       <li>Verified new reports against the legacy engine with a cell by cell comparison (up to 10,467 rows per report), catching 2 real calculation defects before release; diagnosed a report exceeding its 300 s limit to one correlated subquery and rewrote it as set based reads, cutting runtime from 195 s to 1.3 s.</li>
-      <li>Traced a sync delay and a chain of environment failures breaking reports across 5 environments, fixing both and clearing 13 pipeline halts with DevOps to restore reliable releases.</li>
-      <li>Closed a tenant isolation gap by taking the acting user from the auth token instead of the request body, and reviewed AI generated code before merge; brought the payroll nightly E2E suite from 44 failures to 0 and wrote runbooks so teammates could debug reports and ETL without me.</li>
+      <li>Traced a sync delay and a chain of environment failures breaking reports across 5 environments, fixing both and clearing 13 pipeline halts with DevOps.</li>
+      <li>Closed a tenant isolation gap by taking the acting user from the auth token, not the request body, and reviewed AI generated code before merge; brought the payroll nightly E2E suite from 44 failures to 0 and wrote runbooks so teammates can debug reports and ETL.</li>
     </ul>
   </div>
 
