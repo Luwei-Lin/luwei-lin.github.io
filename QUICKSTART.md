@@ -109,7 +109,7 @@ npm run deploy
 Then commit and push:
 ```bash
 cd ..
-git add .
+git add <specific files>   # review "git status" first; do not use "git add ."
 git commit -m "Deploy new blog"
 git push origin main
 ```

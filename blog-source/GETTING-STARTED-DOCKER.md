@@ -296,7 +296,7 @@ make deploy
 
 # 2. Commit and push
 cd ..
-git add .
+git add <specific files>   # review "git status" first; do not use "git add ."
 git commit -m "Deploy blog update"
 git push origin main
 

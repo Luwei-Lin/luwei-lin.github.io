@@ -96,7 +96,7 @@ make full
 ```bash
 make deploy
 cd ..
-git add .
+git add <specific files>   # review "git status" first; do not use "git add ."
 git commit -m "Deploy"
 git push
 ```
