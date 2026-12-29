@@ -8,7 +8,7 @@ export default function AboutPage() {
         {/* Hero */}
         <h1 className="text-4xl font-bold mb-2">Luwei (Luis) Lin</h1>
         <p className="text-lg text-gray-500 dark:text-gray-400 mb-6">
-          Software Developer · Avanti HCM
+          Software Engineer II · Avanti Software
         </p>
 
         {/* Download Button */}
@@ -17,27 +17,26 @@ export default function AboutPage() {
         {/* Bio */}
         <div className="prose prose-lg dark:prose-invert max-w-none mb-12">
           <p>
-            Full-stack software engineer with 2+ years of production experience building and 
-            shipping user-facing systems at scale. Currently at Avanti HCM, where I’ve owned 
-            features end-to-end, including leading the 0→1 development of a payroll module, 
-            designing backend systems, APIs, and data models for complex, correctness-critical workflows.
+            Backend-focused software engineer with 2+ years building production payroll and
+            reporting systems. At Avanti Software I own the migration of payroll reports to a new
+            Java engine, verify new reports against the legacy engine, and work across ETL
+            pipelines, APIs and React for workflows where correctness matters.
           </p>
           <p>
-            I work across the stack with Java, React, and TypeScript, backed by PostgreSQL, Redis,
-            AWS, and Docker. I focus on building reliable APIs, distributed batch systems, and
-            performance-sensitive services.
+            I work with Java, Spring Boot, React and TypeScript, backed by PostgreSQL, AWS,
+            Kubernetes and Docker. I focus on reliable APIs, data pipelines, SQL performance
+            and multi-tenant security.
           </p>
           <p>
             I also bring strong systems and networking fundamentals from my experience at Arista Networks,
             where I worked on routing infrastructure in C++. That background helps me reason about
-            performance and scalability beyond typical web development. I also hold Cisco expert-level
-            certifications, which makes me a stronger systems thinker when debugging distributed issues
-            or designing APIs.
+            performance and failure modes beyond typical web development. I also hold a CCIE
+            (Enterprise Infrastructure), which helps when debugging distributed issues.
           </p>
           <p>
-            I use Claude Code as part of my regular workflow: drafting pull request descriptions,
-            clarifying tasks, generating test cases, and running agentic coding workflows. I treat
-            AI as a force multiplier, not a crutch.
+            I use Claude Code in my regular workflow for implementation and investigation, and I
+            own the plan and the verification: reviewing the whole change, testing the real path,
+            and checking results against the legacy system. I treat AI as a force multiplier, not a crutch.
           </p>
         </div>
 
@@ -49,12 +48,12 @@ export default function AboutPage() {
             <h2 className="text-lg font-bold mb-3">Current Role</h2>
             <p className="font-semibold text-sm mb-1">Avanti HCM Software</p>
             <p className="text-sm text-gray-600 dark:text-gray-400 mb-3">
-              Software Developer (SDE I)<br />
-              April 2024 – Present · Calgary, AB<br />
-              Co-op → Full-time
+              Software Engineer II<br />
+              May 2024 – Present · Remote, Edmonton, AB<br />
+              Co-op intern → SDE I → SDE II (May 2026)
             </p>
             <div className="flex flex-wrap gap-1">
-              {['Java', 'React', 'TypeScript', 'PostgreSQL', 'Redis', 'AWS', 'Docker'].map((tag) => (
+              {['Java', 'Spring Boot', 'React', 'TypeScript', 'PostgreSQL', 'AWS', 'Kubernetes'].map((tag) => (
                 <span
                   key={tag}
                   className="text-xs bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 px-2 py-0.5 rounded"
@@ -71,7 +70,7 @@ export default function AboutPage() {
             <ul className="text-sm space-y-1 text-gray-700 dark:text-gray-300 mb-3">
               <li>Writing PR summaries &amp; descriptions</li>
               <li>Task clarification &amp; ticket breakdown</li>
-              <li>Generating &amp; reviewing test cases</li>
+              <li>Whole-branch review of AI-built changes</li>
               <li>Agentic coding workflows &amp; skills</li>
             </ul>
             <div className="flex flex-wrap gap-1">
@@ -92,21 +91,20 @@ export default function AboutPage() {
             <ul className="text-sm space-y-2 text-gray-700 dark:text-gray-300">
               <li>
                 <span className="font-medium">University of Alberta</span><br />
-                B.Sc. Computing Science &amp; Statistics<br />
-                Dean&apos;s Honor Roll
+                B.Sc. Computing Science, Statistics Minor, with Distinction
               </li>
               <li>
                 <span className="font-medium">University of Illinois Urbana-Champaign</span><br />
-                MCS, expected Dec 2027
+                MCS (online), 2026 – 2029 expected
               </li>
               <li>
-                <span className="font-medium">Cisco Certified:</span> CCIE · CCNP · CCNA
+                <span className="font-medium">Cisco Certified:</span> CCIE (Enterprise Infrastructure) · CCNP · CCNA
               </li>
               <li>
                 <span className="font-medium">Google</span> Data Analytics Professional
               </li>
               <li className="text-gray-500 dark:text-gray-400 text-xs">
-                Also: Arista Networks · U of A Research · ShopHopper · Mitacs
+                Also: Arista Networks · U of A Civil Engineering · U of A Research
               </li>
             </ul>
           </div>
@@ -132,10 +130,10 @@ export default function AboutPage() {
             LinkedIn
           </a>
           <a
-            href="mailto:luwei2@ualberta.ca"
+            href="mailto:linluwei1996@gmail.com"
             className="text-blue-600 hover:text-blue-700 font-medium"
           >
-            luwei2@ualberta.ca
+            linluwei1996@gmail.com
           </a>
         </div>
 

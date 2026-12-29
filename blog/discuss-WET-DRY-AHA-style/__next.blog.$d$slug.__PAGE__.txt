@@ -1,0 +1,111 @@
+1:"$Sreact.fragment"
+2:I[8500,["500","static/chunks/500-c99b8dfd3de17c86.js","953","static/chunks/app/blog/%5Bslug%5D/page-65b88e83e7c78c65.js"],""]
+5:I[484,[],"OutletBoundary"]
+6:"$Sreact.suspense"
+3:T22a9,<h1>DRY, WET, and AHA: A Tech Channel Discussion</h1>
+<p>A conversation in our tech channel got me thinking about a tension every developer eventually faces: when is abstraction actually helpful?</p>
+<hr>
+<h2>DRY — Don't Repeat Yourself</h2>
+<p>Most programmers encounter DRY early on. It comes from <em>The Pragmatic Programmer</em> (Hunt &#x26; Thomas, 1999):</p>
+<blockquote>
+<p>"Every piece of knowledge must have a single, unambiguous, authoritative representation within a system."</p>
+</blockquote>
+<p>The idea is that duplication leads to inconsistency — fix a bug in one place, forget to fix it in another, and you're in trouble. DRY pushes you toward reusable functions, shared utilities, and single sources of truth.</p>
+<p><strong>Example:</strong></p>
+<pre><code class="hljs language-js"><span class="hljs-comment">// Before DRY — duplicated logic</span>
+<span class="hljs-function"><span class="hljs-keyword">function</span> <span class="hljs-title">getAdminGreeting</span>(<span class="hljs-params">user</span>) </span>{
+  <span class="hljs-keyword">return</span> <span class="hljs-string">`Hello, <span class="hljs-subst">${user.name}</span>. You have admin access.`</span>;
+}
+
+<span class="hljs-function"><span class="hljs-keyword">function</span> <span class="hljs-title">getGuestGreeting</span>(<span class="hljs-params">user</span>) </span>{
+  <span class="hljs-keyword">return</span> <span class="hljs-string">`Hello, <span class="hljs-subst">${user.name}</span>. You have guest access.`</span>;
+}
+
+<span class="hljs-comment">// After DRY — abstracted</span>
+<span class="hljs-function"><span class="hljs-keyword">function</span> <span class="hljs-title">getGreeting</span>(<span class="hljs-params">user, role</span>) </span>{
+  <span class="hljs-keyword">return</span> <span class="hljs-string">`Hello, <span class="hljs-subst">${user.name}</span>. You have <span class="hljs-subst">${role}</span> access.`</span>;
+}
+</code></pre>
+<p>Clean, sensible. But is this always better?</p>
+<hr>
+<h2>WET — Write Everything Twice</h2>
+<p>A senior front-end engineer in our channel shared this:</p>
+<blockquote>
+<p>"A nice watch on WET programming — DRY is great but it's not always the best, especially in the age of AI where it constantly DRYs up every bit of code the LLM could find."
+— <a href="https://deconstructconf.com/2019/dan-abramov-the-wet-codebase">Dan Abramov: The WET Codebase (DeconstructConf 2019)</a></p>
+</blockquote>
+<p>WET stands for <em>Write Everything Twice</em> (or sometimes "We Enjoy Typing"). The argument isn't that duplication is good — it's that <strong>premature abstraction is worse than duplication</strong>.</p>
+<p>When you abstract two things that look similar but serve different purposes, you couple them together artificially. Later, when requirements diverge, you're forced to untangle an abstraction that was never the right model to begin with.</p>
+<p>Dan Abramov's talk illustrates this with real React codebase examples: abstractions that seemed clever early on became painful constraints as product requirements evolved.</p>
+<p><strong>Example of a problematic abstraction:</strong></p>
+<pre><code class="hljs language-js"><span class="hljs-comment">// Two forms that look similar but have different validation rules,</span>
+<span class="hljs-comment">// different submission endpoints, and different error states.</span>
+<span class="hljs-comment">// Forcing them into one &amp;#x3C;UniversalForm&gt; component creates</span>
+<span class="hljs-comment">// a mess of conditionals and props over time.</span>
+
+&amp;#x3C;UniversalForm
+  type=<span class="hljs-string">&quot;login&quot;</span>
+  onSuccess={handleLogin}
+  showForgotPassword={<span class="hljs-literal">true</span>}
+  validateEmail={<span class="hljs-literal">true</span>}
+  requireUsername={<span class="hljs-literal">false</span>}
+/&gt;
+
+&amp;#x3C;UniversalForm
+  type=<span class="hljs-string">&quot;signup&quot;</span>
+  onSuccess={handleSignup}
+  showForgotPassword={<span class="hljs-literal">false</span>}
+  validateEmail={<span class="hljs-literal">true</span>}
+  requireUsername={<span class="hljs-literal">true</span>}
+  checkPasswordStrength={<span class="hljs-literal">true</span>}
+/&gt;
+
+<span class="hljs-comment">// Sometimes two separate &amp;#x3C;LoginForm&gt; and &amp;#x3C;SignupForm&gt; components</span>
+<span class="hljs-comment">// are easier to reason about — even if they share some code.</span>
+</code></pre>
+<hr>
+<h2>AHA — Avoid Hasty Abstractions</h2>
+<p>The principle tech lead put it well:</p>
+<blockquote>
+<p>"I'm a big fan of AHA (Avoid Hasty Abstractions). The cost of having everything written twice is a lot lower than having to figure out and untangle hasty abstractions actually doing two different things."</p>
+</blockquote>
+<p>Another senior followed up with Kent C. Dodds' post:
+<a href="https://kentcdodds.com/blog/aha-programming">kentcdodds.com/blog/aha-programming</a></p>
+<p>AHA is a middle path. The rule of thumb: <strong>duplicate first, abstract later — once the right abstraction becomes obvious from real usage.</strong></p>
+<p>Kent C. Dodds draws on the <em>Rule of Three</em>: wait until you have three concrete cases before abstracting. By that point, you have enough signal to know what actually varies and what stays the same.</p>
+<p><strong>AHA in practice:</strong></p>
+<pre><code class="hljs language-js"><span class="hljs-comment">// Step 1: Write it once for the first use case.</span>
+<span class="hljs-function"><span class="hljs-keyword">function</span> <span class="hljs-title">formatUserLabel</span>(<span class="hljs-params">user</span>) </span>{
+  <span class="hljs-keyword">return</span> <span class="hljs-string">`<span class="hljs-subst">${user.firstName}</span> <span class="hljs-subst">${user.lastName}</span> (<span class="hljs-subst">${user.email}</span>)`</span>;
+}
+
+<span class="hljs-comment">// Step 2: A second similar need appears — duplicate it, note the similarity.</span>
+<span class="hljs-function"><span class="hljs-keyword">function</span> <span class="hljs-title">formatAdminLabel</span>(<span class="hljs-params">admin</span>) </span>{
+  <span class="hljs-keyword">return</span> <span class="hljs-string">`<span class="hljs-subst">${admin.firstName}</span> <span class="hljs-subst">${admin.lastName}</span> (<span class="hljs-subst">${admin.email}</span>) — Admin`</span>;
+}
+
+<span class="hljs-comment">// Step 3: A third case arrives. Now the pattern is clear.</span>
+<span class="hljs-comment">// Abstract with confidence because you understand the variation.</span>
+<span class="hljs-function"><span class="hljs-keyword">function</span> <span class="hljs-title">formatPersonLabel</span>(<span class="hljs-params">person, { suffix = <span class="hljs-string">&#x27;&#x27;</span> } = {}</span>) </span>{
+  <span class="hljs-keyword">const</span> base = <span class="hljs-string">`<span class="hljs-subst">${person.firstName}</span> <span class="hljs-subst">${person.lastName}</span> (<span class="hljs-subst">${person.email}</span>)`</span>;
+  <span class="hljs-keyword">return</span> suffix ? <span class="hljs-string">`<span class="hljs-subst">${base}</span> — <span class="hljs-subst">${suffix}</span>`</span> : base;
+}
+</code></pre>
+<hr>
+<h2>The AI Angle</h2>
+<p>The point about AI is worth sitting with. LLMs are aggressive DRY-ers — they spot any repeated pattern and reach for an abstraction immediately. That's often useful, but it can also produce over-engineered code that's hard to modify, because the model doesn't know which similarities are incidental and which are meaningful.</p>
+<p>AHA programming becomes more relevant, not less, when AI is writing the first draft. Reviewing AI-generated code with a WET/AHA lens — <em>is this abstraction actually justified by the requirements?</em> — is a useful habit.</p>
+<hr>
+<h2>Summary</h2>
+<table><thead><tr><th>Principle</th><th>Core idea</th><th>Risk</th></tr></thead><tbody><tr><td><strong>DRY</strong></td><td>Eliminate duplication</td><td>Premature abstraction</td></tr><tr><td><strong>WET</strong></td><td>Tolerate duplication</td><td>Inconsistency at scale</td></tr><tr><td><strong>AHA</strong></td><td>Abstract when the pattern is proven</td><td>Requires discipline to wait</td></tr></tbody></table>
+<p>The real takeaway from the discussion: DRY is a good default, but the <em>timing</em> of abstraction matters. Duplicate freely early on, and abstract only when the right shape becomes clear.</p>
+<hr>
+<h2>References</h2>
+<ul>
+<li><a href="https://deconstructconf.com/2019/dan-abramov-the-wet-codebase">Dan Abramov — The WET Codebase (DeconstructConf 2019)</a></li>
+<li><a href="https://kentcdodds.com/blog/aha-programming">Kent C. Dodds — AHA Programming</a></li>
+<li><em>The Pragmatic Programmer</em> — Andrew Hunt &#x26; David Thomas (1999)</li>
+</ul>
+0:{"rsc":["$","$1","c",{"children":[["$","article",null,{"className":"container mx-auto px-4 py-16","children":["$","div",null,{"className":"max-w-3xl mx-auto","children":[["$","$L2",null,{"href":"/blog","className":"text-blue-600 hover:text-blue-700 mb-8 inline-block","children":"← Back to Blog"}],["$","header",null,{"className":"mb-8","children":[["$","h1",null,{"className":"text-4xl font-bold mb-4","children":"DRY, WET, and AHA: A Tech Channel Discussion"}],["$","div",null,{"className":"text-gray-500 dark:text-gray-400 mb-4","children":"March 14, 2026"}],["$","div",null,{"className":"flex gap-2","children":[["$","span","clean-code",{"className":"text-sm bg-gray-100 dark:bg-gray-800 px-3 py-1 rounded","children":"clean-code"}],["$","span","programming",{"className":"text-sm bg-gray-100 dark:bg-gray-800 px-3 py-1 rounded","children":"programming"}]]}]]}],["$","div",null,{"className":"prose prose-lg dark:prose-invert max-w-none","dangerouslySetInnerHTML":{"__html":"$3"}}]]}]}],null,"$L4"]}],"isPartial":false,"staleTime":300,"varyParams":null,"buildId":"vuwyNVrb76a-wYEbGe60x"}
+4:["$","$L5",null,{"children":["$","$6",null,{"name":"Next.MetadataOutlet","children":"$@7"}]}]
+7:null
