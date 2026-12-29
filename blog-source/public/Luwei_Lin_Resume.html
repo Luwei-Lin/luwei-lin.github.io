@@ -68,14 +68,14 @@
 <div class="header">
   <div class="name">Luwei (Luis) Lin</div>
   <div class="contact">
-    <a href="tel:4317779095">431.777.9095</a> &nbsp;·&nbsp; linluwei1996&#64;gmail&#46;com &nbsp;·&nbsp;
+    Edmonton, AB &nbsp;·&nbsp; Canadian citizen &nbsp;·&nbsp; <a href="tel:4317779095">431.777.9095</a> &nbsp;·&nbsp; linluwei1996&#64;gmail&#46;com &nbsp;·&nbsp;
     <a href="https://www.linkedin.com/in/luwei-lin-108639206/">LinkedIn</a> &nbsp;·&nbsp;
     <a href="https://luwei-lin.github.io">luwei-lin.github.io</a>
   </div>
 </div>
 
 <div class="summary">
-  Backend focused software engineer with 2+ years building production payroll and reporting systems in Java, Spring Boot and PostgreSQL. Strong on data correctness, ETL and report pipelines, and verifying new systems against legacy ones, with React/TypeScript and AWS (EKS, Docker) delivery. CCIE Enterprise Infrastructure #65030 (2020).
+  Backend focused software engineer with 3+ years of experience including co-ops and research, 2+ in production payroll and reporting systems in Java, Spring Boot and PostgreSQL. Strong on data correctness, ETL and report pipelines, and verifying new systems against legacy ones, with React/TypeScript and AWS (EKS, Docker) delivery. CCIE Enterprise Infrastructure #65030 (2020).
 </div>
 
 <div class="section">
@@ -91,8 +91,8 @@
     <ul class="bullets">
       <li>Owned the migration of payroll reports to the new Java engine: scoped 13 stories with the PM and delivered 5 reports end to end across ETL, reporting service, payroll API and React UI, live in 5 environments.</li>
       <li>Built a parity test of the legacy .NET report engine against the new reports (up to 10,467 rows), exposing a pension YTD double count hitting 24 employees per run; rewrote a SQL query over its 300 s limit, cutting 195 s to 1.3 s locally.</li>
-      <li>Cut report wait after a pay run posts from up to 5 minutes to about 2 s with an after-commit sync trigger; diagnosed a chain of failures across 3 repositories and Kubernetes on AWS (EKS, CDK), clearing 13 pipeline halts with DevOps.</li>
-      <li>Fixed an authorization gap in a multi-tenant payroll API where 4 endpoints trusted client-supplied company and user IDs (now taken from the JWT); took the nightly CI/CD E2E suite from 44 failures to 0, and caught a data-loss bug in review before merge.</li>
+      <li>Cut report wait after a pay run posts from up to 5 minutes to about 2 s with an after-commit sync trigger; diagnosed a chain of failures across 3 repositories and Kubernetes on AWS (EKS, infrastructure as code with CDK), clearing 13 pipeline halts with DevOps.</li>
+      <li>Fixed an authorization gap in a multi-tenant payroll API where 4 endpoints trusted client-supplied company and user IDs (now from the JWT); took the nightly CI/CD E2E suite from 44 failures to 0; caught a data-loss bug in review and added an integration test.</li>
     </ul>
   </div>
 
@@ -106,7 +106,7 @@
       <li>Extended DFS/BFS routing-traversal logic in C++ on Arista EOS to handle Null0 interface behavior, reasoning about routing-table structure and correctness across different network topologies.</li>
       <li>Added an opt-in (off by default) configuration command, built for a network engineer's request, that keeps the Null0 route and learned BGP/OSPF routes instead of clearing and relearning the table, shortening reconvergence.</li>
       <li>Debugged routing protocol issues, tracing bugs through logs and adding error-log pivots to catch unusual failures earlier.</li>
-      <li>Wrote test plans and built built Python3 test frameworks for routing features and automated YAML router provisioning.</li>
+      <li>Wrote test plans and built Python3 test frameworks for routing features and automated YAML router provisioning.</li>
     </ul>
   </div>
 
@@ -190,7 +190,7 @@
     <div class="skills-row"><div class="skills-label">Languages:&nbsp;</div><div class="skills-value">Python3, TypeScript, C#, JavaScript, C++, C, Java, R</div></div>
     <div class="skills-row"><div class="skills-label">Frameworks:&nbsp;</div><div class="skills-value">Spring Boot, React, Next.js, ASP.NET, Node.js, Flask, WebRTC, Socket.io</div></div>
     <div class="skills-row"><div class="skills-label">AI / ML:&nbsp;</div><div class="skills-value">scikit-learn, spaCy, LSTM, TF-IDF, NER, SVC, Pandas, NumPy</div></div>
-    <div class="skills-row"><div class="skills-label">Databases:&nbsp;</div><div class="skills-value">PostgreSQL, MongoDB, MySQL, SQLite3, Redis</div></div>
+    <div class="skills-row"><div class="skills-label">Databases:&nbsp;</div><div class="skills-value">PostgreSQL, MongoDB, MySQL, SQLite3</div></div>
     <div class="skills-row"><div class="skills-label">Infrastructure:&nbsp;</div><div class="skills-value">AWS, Docker, Kubernetes, Linux/Unix, Git, Jenkins, CI/CD, YAML</div></div>
     <div class="skills-row"><div class="skills-label">Certifications:&nbsp;</div><div class="skills-value">CCIE Enterprise Infrastructure #65030 (2020), CCNP Enterprise (2018), CCNA (2017), Google Data Analytics (2022)</div></div>
   </div>
