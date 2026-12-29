@@ -8,7 +8,7 @@ export default function AboutPage() {
         {/* Hero */}
         <h1 className="text-4xl font-bold mb-2">Luwei (Luis) Lin</h1>
         <p className="text-lg text-gray-500 dark:text-gray-400 mb-6">
-          Software Engineer II · Avanti Software
+          Software Developer II · Avanti Software
         </p>
 
         {/* Download Button */}
@@ -48,9 +48,9 @@ export default function AboutPage() {
             <h2 className="text-lg font-bold mb-3">Current Role</h2>
             <p className="font-semibold text-sm mb-1">Avanti HCM Software</p>
             <p className="text-sm text-gray-600 dark:text-gray-400 mb-3">
-              Software Engineer II<br />
+              Software Developer II<br />
               May 2024 – Present · Remote, Edmonton, AB<br />
-              Co-op intern → SDE I → SDE II (May 2026)
+              Co-op intern → Developer I → Developer II (May 2026)
             </p>
             <div className="flex flex-wrap gap-1">
               {['Java', 'Spring Boot', 'React', 'TypeScript', 'PostgreSQL', 'AWS', 'Kubernetes'].map((tag) => (

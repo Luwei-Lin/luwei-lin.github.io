@@ -10,7 +10,7 @@ describe('AboutPage', () => {
 
   it('renders the job title', () => {
     render(<AboutPage />);
-    expect(screen.getByText(/Software Engineer II · Avanti Software/i)).toBeInTheDocument();
+    expect(screen.getByText(/Software Developer II · Avanti Software/i)).toBeInTheDocument();
   });
 
   it('renders a view resume button', () => {
