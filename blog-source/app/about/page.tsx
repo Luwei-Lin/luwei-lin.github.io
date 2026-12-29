@@ -90,12 +90,12 @@ export default function AboutPage() {
             <h2 className="text-lg font-bold mb-3">Background</h2>
             <ul className="text-sm space-y-2 text-gray-700 dark:text-gray-300">
               <li>
-                <span className="font-medium">University of Alberta</span><br />
-                B.Sc. Computing Science, Statistics Minor, with Distinction
+                <span className="font-medium">University of Illinois Urbana-Champaign</span><br />
+                MCS, 2026 – 2029 expected
               </li>
               <li>
-                <span className="font-medium">University of Illinois Urbana-Champaign</span><br />
-                MCS (online), 2026 – 2029 expected
+                <span className="font-medium">University of Alberta</span><br />
+                B.Sc. Computing Science, Statistics Minor, with Distinction
               </li>
               <li>
                 <span className="font-medium">Cisco Certified:</span> CCIE (Enterprise Infrastructure) · CCNP · CCNA

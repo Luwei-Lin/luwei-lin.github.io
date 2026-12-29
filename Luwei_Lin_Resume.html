@@ -104,7 +104,7 @@
     <div class="entry-loc">Vancouver, BC &nbsp;·&nbsp; Linux, C++, Python3, EOS, YAML</div>
     <ul class="bullets">
       <li>Extended DFS/BFS routing-traversal logic in C++ on Arista EOS to handle Null0 interface behavior, reasoning about routing-table structure and correctness across different network topologies.</li>
-      <li>Added an operator-configurable option to drop the entire routing table or only the Null0 route when one is encountered.</li>
+      <li>Added an opt-in (off by default) configuration command, built for a network engineer's request, that keeps the Null0 route and learned BGP/OSPF routes instead of clearing and relearning the table, shortening reconvergence.</li>
       <li>Debugged routing protocol issues, tracing bugs through logs and adding error-log pivots to catch unusual failures earlier.</li>
       <li>Wrote test plans and built built Python3 test frameworks for routing features and automated YAML router provisioning.</li>
     </ul>
