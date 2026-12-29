@@ -75,7 +75,7 @@
 </div>
 
 <div class="summary">
-  Backend focused software engineer with 2+ years building production payroll and reporting systems in Java, Spring Boot and PostgreSQL. Strong on data correctness, ETL and report pipelines, and verifying new systems against legacy ones, with full stack delivery in React/TypeScript and cloud deployment on AWS (EKS, Docker, CI/CD). Holds CCIE #65030 with deep TCP/IP and distributed systems fundamentals.
+  Backend focused software engineer with 2+ years building production payroll and reporting systems in Java, Spring Boot and PostgreSQL. Strong on data correctness, ETL and report pipelines, and verifying new systems against legacy ones, with React/TypeScript and AWS (EKS, Docker) delivery. CCIE Enterprise Infrastructure #65030 (earned 2020) with deep TCP/IP and distributed systems fundamentals.
 </div>
 
 <div class="section">
@@ -92,7 +92,7 @@
       <li>Led the move of payroll reporting onto the new Java payroll engine: scoped the epic into 13 stories with the PM, and delivered 5 reports across ETL, report service, payroll API and UI in 5 environments.</li>
       <li>Verified new reports against the legacy engine with a cell by cell comparison (up to 10,467 rows per report), catching 2 real calculation defects before release; diagnosed a report exceeding its 300 s limit to one correlated subquery and rewrote it as set based reads, cutting runtime from 195 s to 1.3 s.</li>
       <li>Traced a sync delay and a chain of environment failures breaking reports across 5 environments, fixing both and clearing 13 pipeline halts with DevOps.</li>
-      <li>Closed a tenant isolation gap by taking the acting user from the auth token, not the request body, and reviewed AI generated code before merge; brought the payroll nightly E2E suite from 44 failures to 0 and wrote runbooks so teammates can debug reports and ETL.</li>
+      <li>Closed a tenant isolation gap by taking the acting user from the auth token, not the request body, and reviewed AI generated code before merge; brought the payroll nightly E2E suite from 44 failures to 0 and wrote runbooks so teammates can debug reports.</li>
     </ul>
   </div>
 
@@ -103,33 +103,34 @@
     </div>
     <div class="entry-loc">Vancouver, BC &nbsp;·&nbsp; Linux, C++, Python3, EOS, YAML</div>
     <ul class="bullets">
-      <li>Reduced BGP/OSPF route convergence time on Arista EOS datacenter switches by redesigning graph traversal algorithms (DFS/BFS) in C++, directly improving network recovery performance in production environments.</li>
-      <li>Diagnosed and resolved critical routing protocol bugs in large scale datacenter network environments, and designed automated validation frameworks in Python3 for large scale routing feature verification.</li>
-      <li>Automated router configuration provisioning for cloud datacenter deployments using YAML based infrastructure as code, enabling scalable and repeatable network rollouts.</li>
+      <li>Extended DFS/BFS routing-traversal logic in C++ on Arista EOS to handle Null0 interface behavior, reasoning about routing-table structure and correctness across different network topologies.</li>
+      <li>Added an operator-configurable option to drop the entire routing table or only the Null0 route when one is encountered.</li>
+      <li>Debugged routing protocol issues, tracing bugs through logs and adding error-log pivots to catch unusual failures earlier.</li>
+      <li>Wrote test plans and built automated Python3 test frameworks for routing features; automated YAML based router provisioning for cloud datacenter deployments.</li>
     </ul>
   </div>
 
   <div class="entry">
     <div class="entry-header">
-      <div><span class="entry-title">Backend ML Developer, Contract</span><span style="color:#bbb"> — </span><span class="entry-company">ShopHopper</span></div>
-      <div class="entry-date">Sep 2022 to Apr 2023</div>
+      <div><span class="entry-title">Software Developer (Co-op, Contract)</span><span style="color:#bbb"> — </span><span class="entry-company">University of Alberta, Civil and Environmental Engineering</span></div>
+      <div class="entry-date">May 2023 to Dec 2024</div>
     </div>
-    <div class="entry-loc">Kelowna, BC &nbsp;·&nbsp; Python3, PostgreSQL, scikit-learn</div>
+    <div class="entry-loc">Edmonton, AB &nbsp;·&nbsp; C#, .NET, Revit API, WinForms</div>
     <ul class="bullets">
-      <li>Built an ML pipeline using Linear SVC to classify and decode product strings for cross catalog matching.</li>
-      <li>Implemented a recommendation engine that matched user preferences to products and improved purchase conversion.</li>
+      <li>Built ConcreteX, a Revit add-in that automates precast concrete wall panels, by extending the lab's existing FrameX architecture and encoding the professor's structural algorithms in C#/.NET.</li>
+      <li>Refactored a crash-prone sequential prototype into an object-oriented, resumable design (dependency injection, factory and service-provider patterns) with modeless forms.</li>
     </ul>
   </div>
 
   <div class="entry">
     <div class="entry-header">
-      <div><span class="entry-title">Data Analyst, Intern</span><span style="color:#bbb"> — </span><span class="entry-company">Mitacs</span></div>
-      <div class="entry-date">May 2022 to Aug 2022</div>
+      <div><span class="entry-title">Research Assistant</span><span style="color:#bbb"> — </span><span class="entry-company">University of Alberta, Department of Computing Science</span></div>
+      <div class="entry-date">May 2022 to Apr 2023</div>
     </div>
-    <div class="entry-loc">Edmonton, AB &nbsp;·&nbsp; Python3, NLP, spaCy, Jupyter</div>
+    <div class="entry-loc">Edmonton, AB &nbsp;·&nbsp; Mitacs-funded industry project with ShopHopper &nbsp;·&nbsp; Python, spaCy, scikit-learn, Flask</div>
     <ul class="bullets">
-      <li>Trained a NER model in Python/spaCy to extract structured product attributes such as size, color, and pattern from raw text at scale.</li>
-      <li>Built a text normalization pipeline with TF-IDF and ngram phrase matching to sanitize and standardize 30K+ product records.</li>
+      <li>Built the product-data pipeline for a personalized recommendation system: spaCy NER to extract size, color and pattern, TF-IDF with n-gram phrase matching to standardize 30K+ product records, and text classifiers for gender and product type.</li>
+      <li>Moved notebook prototypes into tested scripts and a Flask REST API for hand-off to the client's developers.</li>
     </ul>
   </div>
 </div>
@@ -158,7 +159,7 @@
     <div class="entry">
       <div class="entry-header">
         <div>
-          <a href="https://github.com/Luwei-Lin/split-bills" style="font-weight:600;color:var(--accent-dim);text-decoration:none;">Split Bills</a>
+          <span style="font-weight:600;color:var(--accent-dim);">Split Bills</span>
           <a href="https://split-bills-luis.web.app/" style="font-size:7pt;color:var(--gray-400);text-decoration:none;margin-left:4px;">(Live)</a>
         </div>
         <span class="entry-date">2026</span>
@@ -176,7 +177,7 @@
         <span class="entry-date">2026</span>
       </div>
       <ul class="bullets">
-        <li>Built and deployed a scheduling/booking system (Spring Boot, PostgreSQL, React/TypeScript) applying distributed systems principles — optimistic concurrency, advisory locks, and the outbox pattern — to prevent double booking and guarantee reliable notification delivery.</li>
+        <li>Built and deployed a scheduling/booking system (Spring Boot, PostgreSQL, React/TypeScript) applying distributed systems principles — optimistic concurrency, advisory locks, and the outbox pattern — to prevent double booking and guarantee reliable notifications.</li>
       </ul>
     </div>
   </div>
@@ -190,7 +191,7 @@
     <div class="skills-row"><div class="skills-label">AI / ML:&nbsp;</div><div class="skills-value">scikit-learn, spaCy, LSTM, TF-IDF, NER, SVC, Pandas, NumPy</div></div>
     <div class="skills-row"><div class="skills-label">Databases:&nbsp;</div><div class="skills-value">PostgreSQL, MongoDB, MySQL, SQLite3, Redis</div></div>
     <div class="skills-row"><div class="skills-label">Infrastructure:&nbsp;</div><div class="skills-value">AWS, Docker, Linux/Unix, Git, Jenkins, CI/CD, YAML</div></div>
-    <div class="skills-row"><div class="skills-label">Certifications:&nbsp;</div><div class="skills-value">CCIE Routing &amp; Switching #65030, CCNP-RS, CCNA-RS, Google Data Analytics</div></div>
+    <div class="skills-row"><div class="skills-label">Certifications:&nbsp;</div><div class="skills-value">CCIE Enterprise Infrastructure #65030 (2020), CCNP Enterprise (2018), CCNA (2017), Google Data Analytics (2022)</div></div>
   </div>
 </div>
 
