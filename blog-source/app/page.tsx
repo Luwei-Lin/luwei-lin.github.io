@@ -28,24 +28,33 @@ export default function Home() {
         </section>
 
         <section className="grid md:grid-cols-3 gap-8 mt-16">
-          <div className="p-6 border rounded-lg">
+          <Link
+            href="/blog"
+            className="block p-6 border rounded-lg hover:border-blue-600 hover:shadow-md transition"
+          >
             <h3 className="text-xl font-semibold mb-3">💻 Technical Writing</h3>
             <p className="text-gray-600 dark:text-gray-400">
               Sharing knowledge about software development, best practices, and lessons learned.
             </p>
-          </div>
-          <div className="p-6 border rounded-lg">
+          </Link>
+          <Link
+            href="/projects"
+            className="block p-6 border rounded-lg hover:border-blue-600 hover:shadow-md transition"
+          >
             <h3 className="text-xl font-semibold mb-3">🚀 Projects</h3>
             <p className="text-gray-600 dark:text-gray-400">
               Building solutions and experimenting with new technologies.
             </p>
-          </div>
-          <div className="p-6 border rounded-lg">
+          </Link>
+          <Link
+            href="/learning"
+            className="block p-6 border rounded-lg hover:border-blue-600 hover:shadow-md transition"
+          >
             <h3 className="text-xl font-semibold mb-3">📚 Learning</h3>
             <p className="text-gray-600 dark:text-gray-400">
               Constantly exploring and documenting my journey in tech.
             </p>
-          </div>
+          </Link>
         </section>
       </div>
     </div>
