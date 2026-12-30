@@ -39,4 +39,13 @@ describe('NoteEditor', () => {
     fireEvent.change(body, { target: { value: '# Preview me' } });
     expect(screen.getByRole('heading', { name: 'Preview me' })).toBeInTheDocument();
   });
+
+  it('has a title box that is saved with the note', async () => {
+    const onSave = vi.fn().mockResolvedValue(undefined);
+    setup(onSave);
+    const title = screen.getByPlaceholderText('Title');
+    fireEvent.change(title, { target: { value: 'My new title' } });
+    await act(async () => { await vi.advanceTimersByTimeAsync(1000); });
+    expect(onSave).toHaveBeenCalledWith({ title: 'My new title', body: '' });
+  });
 });

@@ -63,9 +63,10 @@ export default function NoteEditor({ initialTitle, initialBody, onSave, delayMs 
       <div className="flex items-center justify-between mb-4 gap-4">
         <input
           aria-label="Note title"
+          placeholder="Title"
           value={title}
           onChange={(e) => setTitle(e.target.value)}
-          className="text-2xl font-bold bg-transparent border-b border-transparent focus:border-gray-400 outline-none flex-1"
+          className="text-xl font-bold bg-transparent border rounded-lg px-3 py-2 focus:border-blue-600 outline-none flex-1"
         />
         <span className={`text-sm ${status === 'unsaved' ? 'text-red-600' : 'text-gray-500'}`}>
           {LABEL[status]}
