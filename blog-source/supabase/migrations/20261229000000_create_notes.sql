@@ -23,3 +23,8 @@ alter table public.notes enable row level security;
 drop policy if exists "public reads published" on public.notes;
 create policy "public reads published" on public.notes
   for select using (published = true);
+
+-- Explicit grants so the Data API roles can reach the table even if the project
+-- does not auto-expose new tables. Row-level security still decides which rows.
+grant select on public.notes to anon;
+grant select, insert, update, delete on public.notes to authenticated;
