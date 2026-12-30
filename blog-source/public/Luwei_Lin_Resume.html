@@ -88,7 +88,7 @@
     <div class="entry-loc" style="margin-bottom:0;">Remote, Edmonton AB &nbsp;·&nbsp; Promoted from Software Developer I (May 2026), joined as co-op intern (May 2024)</div>
     <div class="entry-loc">Java, Spring Boot, React, TypeScript, PostgreSQL, AWS, Docker, C#</div>
     <ul class="bullets">
-      <li>Owned the migration of payroll reports to the new Java engine: scoped 13 stories with the PM and delivered 5 reports end to end across ETL, reporting service, payroll API and React UI, live in 5 environments.</li>
+      <li>Owned the migration of payroll reports to the new Java engine: scoped 13 stories with the PM and delivered 5 reports across ETL, reporting service, payroll API and React UI (5 environments, internal production), validated in parallel runs with the payroll specialist.</li>
       <li>Built a parity test of the legacy .NET report engine against the new reports (up to 10,467 rows), exposing a pension YTD double count hitting 24 employees per run; rewrote a SQL query over its 300 s limit, cutting 195 s to 1.3 s locally.</li>
       <li>Cut report wait after a pay run posts from up to 5 minutes to about 2 s with an after-commit sync trigger; root-cause analysis of a chain of failures across 3 repositories and Kubernetes on AWS (EKS, IaC with AWS CDK), clearing 13 pipeline halts with DevOps.</li>
       <li>Fixed an authorization gap in a multi-tenant payroll API where 4 endpoints trusted client-supplied company and user IDs (now from the JWT); took the nightly CI/CD E2E suite from 44 failures to 0; caught a data-loss bug in review and added an integration test.</li>
