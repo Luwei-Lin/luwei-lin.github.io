@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import MarkdownView from './MarkdownView';
+import MarkdownCheatSheet from './MarkdownCheatSheet';
 
 type Status = 'saved' | 'saving' | 'unsaved';
 const LABEL: Record<Status, string> = { saved: 'Saved', saving: 'Saving…', unsaved: 'Unsaved' };
@@ -19,6 +20,7 @@ export default function NoteEditor({ initialTitle, initialBody, onSave, delayMs 
   const [body, setBody] = useState(initialBody);
   const [status, setStatus] = useState<Status>('saved');
   const [retryTick, setRetryTick] = useState(0);
+  const [showHelp, setShowHelp] = useState(false);
   const lastSaved = useRef({ title: initialTitle, body: initialBody });
   const onSaveRef = useRef(onSave);
   onSaveRef.current = onSave;
@@ -68,10 +70,19 @@ export default function NoteEditor({ initialTitle, initialBody, onSave, delayMs 
           onChange={(e) => setTitle(e.target.value)}
           className="text-xl font-bold bg-transparent border rounded-lg px-3 py-2 focus:border-blue-600 outline-none flex-1"
         />
+        <button
+          type="button"
+          onClick={() => setShowHelp((v) => !v)}
+          aria-expanded={showHelp}
+          className="text-sm text-blue-600 hover:text-blue-700 whitespace-nowrap"
+        >
+          Markdown help
+        </button>
         <span className={`text-sm ${status === 'unsaved' ? 'text-red-600' : 'text-gray-500'}`}>
           {LABEL[status]}
         </span>
       </div>
+      {showHelp && <MarkdownCheatSheet />}
       <div className="grid md:grid-cols-2 gap-6">
         <textarea
           aria-label="Note body"

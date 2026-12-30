@@ -48,4 +48,14 @@ describe('NoteEditor', () => {
     await act(async () => { await vi.advanceTimersByTimeAsync(1000); });
     expect(onSave).toHaveBeenCalledWith({ title: 'My new title', body: '' });
   });
+
+  it('toggles the Markdown cheat sheet', () => {
+    setup(vi.fn().mockResolvedValue(undefined));
+    expect(screen.queryByLabelText('Markdown cheat sheet')).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Markdown help' }));
+    expect(screen.getByLabelText('Markdown cheat sheet')).toBeInTheDocument();
+    expect(screen.getByText('Strikethrough')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Markdown help' }));
+    expect(screen.queryByLabelText('Markdown cheat sheet')).toBeNull();
+  });
 });
