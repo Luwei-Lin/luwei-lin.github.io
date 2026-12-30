@@ -37,7 +37,7 @@ Table `notes`:
 Row-level security (enforced by the database, not by hiding UI):
 
 - Anyone (anon) can `select` rows where `published = true`.
-- Only the owner's GitHub user id can `select`, `insert`, `update`, `delete` all rows.
+- Only the owner's Supabase user id (UUID from Authentication → Users after the first login; never user_metadata, which users can edit) can `select`, `insert`, `update`, `delete` all rows.
 - New-user signups are disabled in Supabase, so no other account can exist.
 - The anon key shipped to the browser is public by design; security rests on the rules above.
 
@@ -71,4 +71,4 @@ Unconfigured Supabase (e.g. no env vars locally): Learning shows the existing pl
 1. Create a free Supabase project and run the provided SQL.
 2. Create a GitHub OAuth App and enable GitHub login in Supabase; disable new signups.
 3. Put the project URL and anon key into `blog-source/.env.local` (and the build environment for deploys).
-4. Put the owner's GitHub user id into the RLS policies.
+4. Put the owner's Supabase user id (UUID from Authentication → Users after the first login; never user_metadata, which users can edit) into the RLS policies.
