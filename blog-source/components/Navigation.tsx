@@ -9,8 +9,10 @@ export default function Navigation() {
   const pathname = usePathname();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isDark, setIsDark] = useState(false);
+  const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
+    setMounted(true);
     setIsDark(document.documentElement.classList.contains('dark'));
   }, []);
 
@@ -30,7 +32,9 @@ export default function Navigation() {
     ...(features.tools ? [{ href: '/tools/resume-builder', label: 'Tools' }] : []),
   ];
 
+  // Only highlight after mount so server and client first renders match.
   const isActive = (path: string) => {
+    if (!mounted) return false;
     if (path === '/') return pathname === '/';
     return pathname?.startsWith(path);
   };
