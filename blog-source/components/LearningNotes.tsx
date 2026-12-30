@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { getSupabase } from '@/lib/supabase';
@@ -12,6 +12,7 @@ export default function LearningNotes() {
   const { session, loading, signIn, signOut } = useSession();
   const [notes, setNotes] = useState<Note[]>([]);
   const [failed, setFailed] = useState(false);
+  const creating = useRef(false);
   const sb = getSupabase();
 
   const load = useCallback(async () => {
@@ -32,8 +33,16 @@ export default function LearningNotes() {
   if (!sb) return <p className="text-gray-500 dark:text-gray-400">Learning notes coming soon.</p>;
 
   const onNew = async () => {
-    const note = await createNote(sb);
-    router.push(`/learning/note/?id=${note.id}`);
+    // Ignore repeat clicks while a note is already being created.
+    if (creating.current) return;
+    creating.current = true;
+    try {
+      const note = await createNote(sb);
+      router.push(`/learning/note/?id=${note.id}`);
+    } catch {
+      creating.current = false;
+      setFailed(true);
+    }
   };
   const onToggle = async (n: Note) => {
     await setPublished(sb, n.id, !n.published);

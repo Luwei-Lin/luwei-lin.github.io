@@ -1,17 +1,18 @@
-import { render, screen, waitFor } from '@testing-library/react';
+import { render, screen, waitFor, fireEvent } from '@testing-library/react';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import LearningNotes from '@/components/LearningNotes';
 
 const mocks = vi.hoisted(() => ({
   getSupabase: vi.fn(),
   listNotes: vi.fn(),
+  createNote: vi.fn(),
   useSession: vi.fn(),
 }));
 vi.mock('@/lib/supabase', () => ({ getSupabase: mocks.getSupabase }));
 vi.mock('@/lib/useSession', () => ({ useSession: mocks.useSession }));
 vi.mock('@/lib/notes', () => ({
   listNotes: mocks.listNotes,
-  createNote: vi.fn(),
+  createNote: mocks.createNote,
   setPublished: vi.fn(),
 }));
 vi.mock('next/navigation', () => ({ useRouter: () => ({ push: vi.fn() }) }));
@@ -56,5 +57,16 @@ describe('LearningNotes', () => {
     mocks.listNotes.mockRejectedValue(new Error('x'));
     render(<LearningNotes />);
     expect(await screen.findByText('Notes are temporarily unavailable.')).toBeInTheDocument();
+  });
+
+  it('creates only one note when New note is clicked twice quickly', async () => {
+    mocks.useSession.mockReturnValue({ session: { user: {} }, loading: false, signIn: vi.fn(), signOut: vi.fn() });
+    mocks.listNotes.mockResolvedValue([]);
+    mocks.createNote.mockResolvedValue({ id: 'new' });
+    render(<LearningNotes />);
+    const button = await screen.findByRole('button', { name: 'New note' });
+    fireEvent.click(button);
+    fireEvent.click(button);
+    await waitFor(() => expect(mocks.createNote).toHaveBeenCalledTimes(1));
   });
 });
